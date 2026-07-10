@@ -491,7 +491,7 @@ function ProductCard({ p, state, dispatch, s }) {
   const diff = Date.now() - p.postedAt;
   let timeAgo= '';
   if (diff < 3600000) {
-    ti@eAgo = `${Math.floor(diff / 60000)} minutes ago`;
+    timeAgo = `${Math.floor(diff / 60000)} minutes ago`;
   } else if (diff < 86400000) {
     timeAgo = `${Math.floor(diff / 3600000)} hours ago`;
   } else {
