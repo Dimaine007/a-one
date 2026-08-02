@@ -66,25 +66,27 @@ const categoryData = {
   },
 };
 
+// NOTE: demo product ids are offset into the 900000s so they never collide
+// with real bigint ids coming back from the Supabase `products` table.
 const allProducts = [
-  { id:1, name:"Fresh Tomatoes (10kg)", price:3200, category:"Food & Groceries", subcategory:"Fresh Produce", seller:"FarmFresh NG", sellerId:2, images:["🍅","🍅"], rating:4.5, stock:50, state:"Lagos", city:"Surulere", postedAt: Date.now()-86400000*2, description:"Fresh farm tomatoes, harvested daily. Perfect for cooking and market resale." },
-  { id:2, name:"Nike Air Max 270", price:45000, category:"Fashion", subcategory:"Shoes & Footwear", seller:"StyleHub Lagos", sellerId:2, images:["👟","👟"], rating:4.8, stock:20, state:"Lagos", city:"Lekki", postedAt: Date.now()-3600000*5, description:"Original Nike Air Max 270. Available in sizes 40-45. UK-used, excellent condition." },
-  { id:3, name:'Samsung 43" Smart TV', price:280000, category:"Electronics", subcategory:"Televisions", seller:"TechZone Abuja", sellerId:2, images:["📺","📺"], rating:4.6, stock:8, state:"FCT - Abuja", city:"Wuse", postedAt: Date.now()-86400000, description:"Brand new Samsung Smart TV. 4K resolution, Netflix & YouTube built-in." },
-  { id:4, name:"Paracetamol 500mg (100tabs)", price:350, category:"Health & Beauty", subcategory:"Medical Supplies", seller:"PharmaDirect", sellerId:2, images:["💊","💊"], rating:4.9, stock:200, state:"Oyo", city:"Ibadan North", postedAt: Date.now()-86400000*4, description:"Standard paracetamol tablets. NAFDAC approved. In-store pickup available." },
-  { id:5, name:"WAEC English Textbook", price:3500, category:"Books & Education", subcategory:"Textbooks", seller:"LearnNow", sellerId:2, images:["📚","📚"], rating:4.3, stock:100, state:"Anambra", city:"Onitsha", postedAt: Date.now()-86400000*7, description:"Complete WAEC syllabus English language textbook, 2023 edition." },
-  { id:6, name:"L-Shape Dining Set (6-seater)", price:95000, category:"Home & Living", subcategory:"Furniture", seller:"HomeCraft NG", sellerId:2, images:["🪑","🪑"], rating:4.4, stock:12, state:"Delta", city:"Warri", postedAt: Date.now()-86400000*3, description:"Premium wooden dining set. Delivery available in Delta and Edo states." },
-  { id:7, name:"Arsenal 2024 Jersey", price:12000, category:"Sports", subcategory:"Football", seller:"SportZone", sellerId:2, images:["⚽","⚽"], rating:4.7, stock:35, state:"Lagos", city:"Ikeja", postedAt: Date.now()-3600000*12, description:"Official Arsenal home kit 2023/2024. All sizes available. Grade A quality." },
-  { id:8, name:"iPhone 15 Silicone Case", price:2500, category:"Phones & Tablets", subcategory:"Phone Cases", seller:"AccessoryKing", sellerId:2, images:["📱","📱"], rating:4.2, stock:150, state:"Kano", city:"Kano Municipal", postedAt: Date.now()-86400000*5, description:"Premium silicone case for iPhone 15. Multiple colours. MagSafe compatible." },
-  { id:9, name:"Groundnut Oil 5L", price:6500, category:"Food & Groceries", subcategory:"Cooking Oil & Spices", seller:"FarmFresh NG", sellerId:2, images:["🫙","🫙"], rating:4.6, stock:80, state:"Lagos", city:"Mushin", postedAt: Date.now()-86400000*1, description:"Pure refined groundnut oil. No additives. Bulk orders welcome." },
-  { id:10, name:"Ankara Fabric (6 yards)", price:8500, category:"Fashion", subcategory:"Traditional Attire", seller:"FabricWorld", sellerId:2, images:["🧵","🧵"], rating:4.8, stock:60, state:"Enugu", city:"Onitsha", postedAt: Date.now()-86400000*6, description:"Quality Ankara fabric. Colourfast, machine washable. Various patterns available." },
-  { id:11, name:"Dell Laptop Stand (Adjustable)", price:7500, category:"Electronics", subcategory:"Laptops & Computers", seller:"TechZone Abuja", sellerId:2, images:["💻","💻"], rating:4.5, stock:45, state:"FCT - Abuja", city:"Garki", postedAt: Date.now()-3600000*8, description:"Ergonomic aluminum laptop stand. Compatible with all laptops up to 17 inches." },
-  { id:12, name:"Pure Shea Butter 500g", price:1200, category:"Health & Beauty", subcategory:"Skincare", seller:"NaturalGlow", sellerId:2, images:["🧴","🧴"], rating:4.7, stock:90, state:"Rivers", city:"Port Harcourt", postedAt: Date.now()-86400000*2, description:"100% unrefined raw shea butter. Sourced from northern Nigeria. Wholesale available." },
-  { id:13, name:"Children's Illustrated Bible", price:4200, category:"Books & Education", subcategory:"Religious Books", seller:"LearnNow", sellerId:2, images:["📖","📖"], rating:5.0, stock:70, state:"Oyo", city:"Ibadan North", postedAt: Date.now()-86400000*8, description:"Full-colour illustrated Bible for children ages 4-12. Hardcover." },
-  { id:14, name:"King-Size Bedsheet Set", price:15000, category:"Home & Living", subcategory:"Bedding & Pillows", seller:"HomeCraft NG", sellerId:2, images:["🛏️","🛏️"], rating:4.3, stock:30, state:"Edo", city:"Benin City", postedAt: Date.now()-3600000*20, description:"Luxury 600-thread cotton bedsheet set. Includes 2 pillowcases. King size." },
-  { id:15, name:"Pro Gym Gloves (Pair)", price:4500, category:"Sports", subcategory:"Gym & Fitness", seller:"SportZone", sellerId:2, images:["🥊","🥊"], rating:4.6, stock:55, state:"Lagos", city:"Victoria Island", postedAt: Date.now()-86400000*9, description:"Anti-slip gym gloves with wrist support. Ideal for weightlifting." },
-  { id:16, name:"Tecno Spark 20 (128GB)", price:120000, category:"Phones & Tablets", subcategory:"Android Phones", seller:"PhoneWorld", sellerId:2, images:["📲","📲"], rating:4.4, stock:18, state:"Kano", city:"Fagge", postedAt: Date.now()-3600000*6, description:"Brand new Tecno Spark 20. 128GB storage, 8GB RAM. With accessories." },
-  { id:17, name:"Toyota Camry 2015", price:6500000, category:"Vehicles", subcategory:"Cars", seller:"AutoDeal NG", sellerId:2, images:["🚗","🚗"], rating:4.2, stock:1, state:"Lagos", city:"Lagos Island", postedAt: Date.now()-3600000*3, description:"2015 Toyota Camry LE. Foreign-used (USA). Full option, leather seats, DVD." },
-  { id:18, name:"3-Bedroom Flat (Rent)", price:800000, category:"Properties", subcategory:"Houses for Rent", seller:"HomeFinders NG", sellerId:2, images:["🏢","🏢"], rating:4.0, stock:1, state:"FCT - Abuja", city:"Gwarinpa", postedAt: Date.now()-86400000*14, description:"Spacious 3-bedroom flat. 2 bathrooms, tiled, security. Annual rent ₦800,000." },
+  { id:900001, name:"Fresh Tomatoes (10kg)", price:3200, category:"Food & Groceries", subcategory:"Fresh Produce", seller:"FarmFresh NG", sellerId:2, images:["🍅","🍅"], rating:4.5, stock:50, state:"Lagos", city:"Surulere", postedAt: Date.now()-86400000*2, description:"Fresh farm tomatoes, harvested daily. Perfect for cooking and market resale." },
+  { id:900002, name:"Nike Air Max 270", price:45000, category:"Fashion", subcategory:"Shoes & Footwear", seller:"StyleHub Lagos", sellerId:2, images:["👟","👟"], rating:4.8, stock:20, state:"Lagos", city:"Lekki", postedAt: Date.now()-3600000*5, description:"Original Nike Air Max 270. Available in sizes 40-45. UK-used, excellent condition." },
+  { id:900003, name:'Samsung 43" Smart TV', price:280000, category:"Electronics", subcategory:"Televisions", seller:"TechZone Abuja", sellerId:2, images:["📺","📺"], rating:4.6, stock:8, state:"FCT - Abuja", city:"Wuse", postedAt: Date.now()-86400000, description:"Brand new Samsung Smart TV. 4K resolution, Netflix & YouTube built-in." },
+  { id:900004, name:"Paracetamol 500mg (100tabs)", price:350, category:"Health & Beauty", subcategory:"Medical Supplies", seller:"PharmaDirect", sellerId:2, images:["💊","💊"], rating:4.9, stock:200, state:"Oyo", city:"Ibadan North", postedAt: Date.now()-86400000*4, description:"Standard paracetamol tablets. NAFDAC approved. In-store pickup available." },
+  { id:900005, name:"WAEC English Textbook", price:3500, category:"Books & Education", subcategory:"Textbooks", seller:"LearnNow", sellerId:2, images:["📚","📚"], rating:4.3, stock:100, state:"Anambra", city:"Onitsha", postedAt: Date.now()-86400000*7, description:"Complete WAEC syllabus English language textbook, 2023 edition." },
+  { id:900006, name:"L-Shape Dining Set (6-seater)", price:95000, category:"Home & Living", subcategory:"Furniture", seller:"HomeCraft NG", sellerId:2, images:["🪑","🪑"], rating:4.4, stock:12, state:"Delta", city:"Warri", postedAt: Date.now()-86400000*3, description:"Premium wooden dining set. Delivery available in Delta and Edo states." },
+  { id:900007, name:"Arsenal 2024 Jersey", price:12000, category:"Sports", subcategory:"Football", seller:"SportZone", sellerId:2, images:["⚽","⚽"], rating:4.7, stock:35, state:"Lagos", city:"Ikeja", postedAt: Date.now()-3600000*12, description:"Official Arsenal home kit 2023/2024. All sizes available. Grade A quality." },
+  { id:900008, name:"iPhone 15 Silicone Case", price:2500, category:"Phones & Tablets", subcategory:"Phone Cases", seller:"AccessoryKing", sellerId:2, images:["📱","📱"], rating:4.2, stock:150, state:"Kano", city:"Kano Municipal", postedAt: Date.now()-86400000*5, description:"Premium silicone case for iPhone 15. Multiple colours. MagSafe compatible." },
+  { id:900009, name:"Groundnut Oil 5L", price:6500, category:"Food & Groceries", subcategory:"Cooking Oil & Spices", seller:"FarmFresh NG", sellerId:2, images:["🫙","🫙"], rating:4.6, stock:80, state:"Lagos", city:"Mushin", postedAt: Date.now()-86400000*1, description:"Pure refined groundnut oil. No additives. Bulk orders welcome." },
+  { id:900010, name:"Ankara Fabric (6 yards)", price:8500, category:"Fashion", subcategory:"Traditional Attire", seller:"FabricWorld", sellerId:2, images:["🧵","🧵"], rating:4.8, stock:60, state:"Enugu", city:"Onitsha", postedAt: Date.now()-86400000*6, description:"Quality Ankara fabric. Colourfast, machine washable. Various patterns available." },
+  { id:900011, name:"Dell Laptop Stand (Adjustable)", price:7500, category:"Electronics", subcategory:"Laptops & Computers", seller:"TechZone Abuja", sellerId:2, images:["💻","💻"], rating:4.5, stock:45, state:"FCT - Abuja", city:"Garki", postedAt: Date.now()-3600000*8, description:"Ergonomic aluminum laptop stand. Compatible with all laptops up to 17 inches." },
+  { id:900012, name:"Pure Shea Butter 500g", price:1200, category:"Health & Beauty", subcategory:"Skincare", seller:"NaturalGlow", sellerId:2, images:["🧴","🧴"], rating:4.7, stock:90, state:"Rivers", city:"Port Harcourt", postedAt: Date.now()-86400000*2, description:"100% unrefined raw shea butter. Sourced from northern Nigeria. Wholesale available." },
+  { id:900013, name:"Children's Illustrated Bible", price:4200, category:"Books & Education", subcategory:"Religious Books", seller:"LearnNow", sellerId:2, images:["📖","📖"], rating:5.0, stock:70, state:"Oyo", city:"Ibadan North", postedAt: Date.now()-86400000*8, description:"Full-colour illustrated Bible for children ages 4-12. Hardcover." },
+  { id:900014, name:"King-Size Bedsheet Set", price:15000, category:"Home & Living", subcategory:"Bedding & Pillows", seller:"HomeCraft NG", sellerId:2, images:["🛏️","🛏️"], rating:4.3, stock:30, state:"Edo", city:"Benin City", postedAt: Date.now()-3600000*20, description:"Luxury 600-thread cotton bedsheet set. Includes 2 pillowcases. King size." },
+  { id:900015, name:"Pro Gym Gloves (Pair)", price:4500, category:"Sports", subcategory:"Gym & Fitness", seller:"SportZone", sellerId:2, images:["🥊","🥊"], rating:4.6, stock:55, state:"Lagos", city:"Victoria Island", postedAt: Date.now()-86400000*9, description:"Anti-slip gym gloves with wrist support. Ideal for weightlifting." },
+  { id:900016, name:"Tecno Spark 20 (128GB)", price:120000, category:"Phones & Tablets", subcategory:"Android Phones", seller:"PhoneWorld", sellerId:2, images:["📲","📲"], rating:4.4, stock:18, state:"Kano", city:"Fagge", postedAt: Date.now()-3600000*6, description:"Brand new Tecno Spark 20. 128GB storage, 8GB RAM. With accessories." },
+  { id:900017, name:"Toyota Camry 2015", price:6500000, category:"Vehicles", subcategory:"Cars", seller:"AutoDeal NG", sellerId:2, images:["🚗","🚗"], rating:4.2, stock:1, state:"Lagos", city:"Lagos Island", postedAt: Date.now()-3600000*3, description:"2015 Toyota Camry LE. Foreign-used (USA). Full option, leather seats, DVD." },
+  { id:900018, name:"3-Bedroom Flat (Rent)", price:800000, category:"Properties", subcategory:"Houses for Rent", seller:"HomeFinders NG", sellerId:2, images:["🏢","🏢"], rating:4.0, stock:1, state:"FCT - Abuja", city:"Gwarinpa", postedAt: Date.now()-86400000*14, description:"Spacious 3-bedroom flat. 2 bathrooms, tiled, security. Annual rent ₦800,000." },
 ];
 
 // ─── INITIAL STATE ────────────────────────────────────────────────────────────
@@ -102,7 +104,7 @@ const initialState = {
     "demo-1": {
       id:"demo-1", buyerId:1, buyerName:"Amaka Johnson",
       sellerId:2, sellerName:"Chidi Obi", storeName:"TechZone Abuja",
-      productId:3, productName:'Samsung 43" Smart TV', productPrice:280000,
+      productId:900003, productName:'Samsung 43" Smart TV', productPrice:280000,
       messages:[
         { id:1, senderId:1, senderName:"Amaka Johnson", text:"Hi! Is the Samsung TV still available?", time:"10:30 AM", type:"text" },
         { id:2, senderId:2, senderName:"Chidi Obi", text:"Yes, brand new in box! Are you interested?", time:"10:32 AM", type:"text" },
@@ -154,7 +156,14 @@ function reducer(state, action) {
     case "REGISTER_USER": return { ...state, users: [...state.users, action.payload] };
     case "NOTIFY": return { ...state, notification: action.payload };
     case "CLEAR_NOTIFY": return { ...state, notification: null };
-    case "ADD_PRODUCT": return { ...state, products: [...state.products, action.payload] };
+    case "ADD_PRODUCT": return { ...state, products: [action.payload, ...state.products] };
+    case "SET_REMOTE_PRODUCTS": {
+      // Merge products loaded from Supabase with the local demo catalogue,
+      // remote (real) listings first, skipping any id collisions.
+      const remoteIds = new Set(action.payload.map(p => p.id));
+      const localOnly = state.products.filter(p => !remoteIds.has(p.id));
+      return { ...state, products: [...action.payload, ...localOnly] };
+    }
     // messaging
     case "OPEN_CHAT": return { ...state, activeChatId: action.payload, page: "messages" };
     case "START_CONVO": {
@@ -213,6 +222,28 @@ const pBtn = s => ({ display:"block", width:"100%", background:s.green, color:"#
 const sBtn = s => ({ display:"block", width:"100%", background:"transparent", color:s.green, border:`2px solid ${s.green}`, borderRadius:12, padding:"11px 0", fontWeight:700, fontSize:14, cursor:"pointer" });
 const navB = { background:"rgba(255,255,255,0.15)", color:"#fff", border:"none", borderRadius:8, padding:"6px 12px", cursor:"pointer", fontSize:13, fontWeight:600 };
 const qBtn = s => ({ background:s.surface, color:s.text, border:`1px solid ${s.border}`, borderRadius:6, width:30, height:30, cursor:"pointer", fontWeight:800, fontSize:18, display:"flex", alignItems:"center", justifyContent:"center" });
+
+// Converts an uploaded File into a base64 data URL — used only for the local
+// preview thumbnails in AddProductPage before the file is uploaded to Storage.
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+// Renders a product's image slot: a real photo (base64 preview or a Supabase
+// Storage https URL) if present, otherwise falls back to the emoji
+// placeholders used by the original demo data.
+function ProductImg({ src, fontSize = 40 }) {
+  const isPhoto = typeof src === "string" && (src.startsWith("data:") || src.startsWith("http"));
+  if (isPhoto) {
+    return <img src={src} alt="" style={{ width:"100%", height:"100%", objectFit:"cover", display:"block" }} />;
+  }
+  return <span style={{ fontSize, lineHeight:1 }}>{src || "📦"}</span>;
+}
 
 // ─── TOAST ────────────────────────────────────────────────────────────────────
 function Toast({ msg, onClose }) {
@@ -345,7 +376,9 @@ function HomePage({ state, dispatch, s }) {
           <div style={{ display:"flex", gap:12, overflowX:"auto", paddingBottom:6 }}>
             {[...state.products].sort((a,b) => b.postedAt - a.postedAt).slice(0,8).map(p => (
               <div key={p.id} onClick={() => dispatch({ type:"VIEW_PRODUCT", payload:p.id })} style={{ flexShrink:0, width:130, cursor:"pointer" }}>
-                <div style={{ background:`linear-gradient(135deg,${s.gLight},${s.yLight})`, borderRadius:12, height:90, display:"flex", alignItems:"center", justifyContent:"center", fontSize:40, marginBottom:6 }}>{p.images[0]}</div>
+                <div style={{ background:`linear-gradient(135deg,${s.gLight},${s.yLight})`, borderRadius:12, height:90, display:"flex", alignItems:"center", justifyContent:"center", overflow:"hidden", marginBottom:6 }}>
+                  <ProductImg src={p.images[0]} fontSize={40} />
+                </div>
                 <p style={{ color:s.text, fontWeight:700, fontSize:12, margin:"0 0 2px", lineHeight:1.3, overflow:"hidden", display:"-webkit-box", WebkitLineClamp:2, WebkitBoxOrient:"vertical" }}>{p.name}</p>
                 <p style={{ color:s.green, fontWeight:800, fontSize:13, margin:0 }}>₦{p.price.toLocaleString()}</p>
                 <p style={{ color:s.sub, fontSize:10, margin:0 }}>📍 {p.city}</p>
@@ -487,9 +520,8 @@ function ProductsPage({ state, dispatch, s }) {
 
 function ProductCard({ p, state, dispatch, s }) {
   const inCart = state.cart.find(i => i.id === p.id);
-  // eslint-disable-next-line react-hooks/purity
-  const diff = Date.now() - p.postedAt;
-  let timeAgo= '';
+  const diff = new Date().getTime() - p.postedAt;
+  let timeAgo = '';
   if (diff < 3600000) {
     timeAgo = `${Math.floor(diff / 60000)} minutes ago`;
   } else if (diff < 86400000) {
@@ -498,17 +530,36 @@ function ProductCard({ p, state, dispatch, s }) {
     timeAgo = `${Math.floor(diff / 86400000)} days ago`;
   }
   return (
-    <div 
+    <div
       onClick={() => dispatch({ type: "VIEW_PRODUCT", payload: p.id })}
-      style={{ 
-        // 1. FIX 'inCart': We use it here to change the background if it's in the cart
-        background: inCart ? "rgba(0, 255, 0, 0.1)" : s.card, 
-        borderRadius: 16, 
-        overflow: "hidden", 
-        boxShadow: s.shadow 
+      style={{
+        background: inCart ? "rgba(22,163,74,0.08)" : s.card,
+        border: `1px solid ${s.border}`,
+        borderRadius: 16,
+        overflow: "hidden",
+        boxShadow: s.shadow,
+        cursor: "pointer",
       }}
     >
-      <span>{timeAgo}</span> 
+      <div style={{ background:`linear-gradient(135deg,${s.gLight},${s.yLight})`, height:140, display:"flex", alignItems:"center", justifyContent:"center", overflow:"hidden" }}>
+        <ProductImg src={p.images[0]} fontSize={54} />
+      </div>
+      <div style={{ padding:"12px 14px" }}>
+        <p style={{ color:s.text, fontWeight:700, fontSize:13, margin:"0 0 4px", lineHeight:1.3, overflow:"hidden", display:"-webkit-box", WebkitLineClamp:2, WebkitBoxOrient:"vertical", minHeight:34 }}>{p.name}</p>
+        <p style={{ color:s.green, fontWeight:800, fontSize:16, margin:"0 0 6px" }}>₦{p.price.toLocaleString()}</p>
+        <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:8 }}>
+          <span style={{ color:s.sub, fontSize:11 }}>📍 {p.city}</span>
+          <span style={{ color:s.sub, fontSize:11 }}>★ {p.rating}</span>
+        </div>
+        <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+          <span style={{ color:s.sub, fontSize:10 }}>{timeAgo}</span>
+          <button
+            onClick={(e) => { e.stopPropagation(); dispatch({ type:"ADD_TO_CART", payload:p }); dispatch({ type:"NOTIFY", payload:`${p.name} added to cart!` }); }}
+            style={{ background: inCart ? s.gLight : s.green, color: inCart ? s.green : "#fff", border:"none", borderRadius:8, padding:"5px 10px", fontSize:11, fontWeight:700, cursor:"pointer" }}>
+            {inCart ? "✓ In Cart" : "+ Cart"}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
@@ -518,22 +569,21 @@ function ProductDetailPage({ state, dispatch, s }) {
   const p = state.products.find(pr => pr.id === state.activeProduct);
   const [imgIdx, setImgIdx] = useState(0);
 
-  useEffect(() => {
-    if (!p) return null;
+  if (!p) return null;
 
-    const diff = Date.now() - p.postedAt;
-    let timeAgo = '';
+  const now = new Date().getTime();
+  const diff = now - p.postedAt;
 
-    if (diff < 3600000) {
-      timeAgo(`${Math.floor(diff / 60000)} minutes ago`);
-    } else if (diff < 86400000) {
-      timeAgo(`${Math.floor(diff / 3600000)} hours ago`);
-    } else {
-      timeAgo(`${Math.floor(diff / 86400000)} days ago`);
-    }
+  let timeAgo;
+
+  if (diff < 3600000) {
+    timeAgo = `${Math.floor(diff / 60000)} minutes ago`;
+  } else if (diff < 86400000) {
+    timeAgo = `${Math.floor(diff / 3600000)} hours ago`;
+  } else {
+    timeAgo = `${Math.floor(diff / 86400000)} days ago`;
   }
-  )
-  
+
   const inCart = state.cart.find(i => i.id === p.id);
   const seller = state.users.find(u => u.id === p.sellerId);
 
@@ -549,12 +599,14 @@ function ProductDetailPage({ state, dispatch, s }) {
         <div style={{ display:"flex", gap:24, flexWrap:"wrap" }}>
           {/* Images */}
           <div style={{ width:"100%", maxWidth:380, flexShrink:0 }}>
-            <div style={{ background:`linear-gradient(135deg,${s.gLight},${s.yLight})`, borderRadius:18, height:260, display:"flex", alignItems:"center", justifyContent:"center", fontSize:100, marginBottom:10, boxShadow:s.shadow }}>
-              {p.images[imgIdx]}
+            <div style={{ background:`linear-gradient(135deg,${s.gLight},${s.yLight})`, borderRadius:18, height:260, display:"flex", alignItems:"center", justifyContent:"center", overflow:"hidden", marginBottom:10, boxShadow:s.shadow }}>
+              <ProductImg src={p.images[imgIdx]} fontSize={100} />
             </div>
             <div style={{ display:"flex", gap:8 }}>
               {p.images.map((img, i) => (
-                <button key={i} onClick={() => setImgIdx(i)} style={{ background: imgIdx===i ? s.gLight : s.surface, border:`2px solid ${imgIdx===i ? s.green : s.border}`, borderRadius:10, width:56, height:56, cursor:"pointer", fontSize:26, display:"flex", alignItems:"center", justifyContent:"center" }}>{img}</button>
+                <button key={i} onClick={() => setImgIdx(i)} style={{ background: imgIdx===i ? s.gLight : s.surface, border:`2px solid ${imgIdx===i ? s.green : s.border}`, borderRadius:10, width:56, height:56, cursor:"pointer", overflow:"hidden", display:"flex", alignItems:"center", justifyContent:"center" }}>
+                  <ProductImg src={img} fontSize={26} />
+                </button>
               ))}
             </div>
           </div>
@@ -566,7 +618,7 @@ function ProductDetailPage({ state, dispatch, s }) {
             <div style={{ display:"flex", gap:12, flexWrap:"wrap", marginBottom:14 }}>
               <span style={{ background:s.gLight, color:s.green, borderRadius:20, padding:"3px 12px", fontSize:12, fontWeight:700 }}>★ {p.rating}</span>
               <span style={{ background:s.surface, color:s.sub, borderRadius:20, padding:"3px 12px", fontSize:12 }}>📍 {p.city}, {p.state}</span>
-              <span style={{ background:s.surface, color:s.sub, borderRadius:20, padding:"3px 12px", fontSize:12 }}>🕐 {p.timeAgo}</span>
+              <span style={{ background:s.surface, color:s.sub, borderRadius:20, padding:"3px 12px", fontSize:12 }}>🕐 {timeAgo}</span>
               <span style={{ background:s.surface, color:s.sub, borderRadius:20, padding:"3px 12px", fontSize:12 }}>📦 {p.stock} in stock</span>
             </div>
             <div style={{ background:s.surface, borderRadius:12, padding:"14px 16px", marginBottom:16 }}>
@@ -696,7 +748,9 @@ function CartPage({ state, dispatch, s }) {
         <h2 style={{ color:s.text, fontWeight:800, marginBottom:18 }}>🛒 Your Cart ({state.cart.length})</h2>
         {state.cart.map(item => (
           <div key={item.id} style={{ background:s.card, borderRadius:14, padding:"14px 16px", marginBottom:10, display:"flex", alignItems:"center", gap:14, boxShadow:s.shadow }}>
-            <span style={{ fontSize:36 }}>{item.images?.[0]||item.image}</span>
+            <div style={{ width:44, height:44, borderRadius:10, overflow:"hidden", background:`linear-gradient(135deg,${s.gLight},${s.yLight})`, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
+              <ProductImg src={item.images?.[0] || item.image} fontSize={26} />
+            </div>
             <div style={{ flex:1 }}>
               <h4 style={{ color:s.text, fontWeight:700, margin:0, fontSize:14 }}>{item.name}</h4>
               <p style={{ color:s.sub, fontSize:12, margin:"2px 0" }}>{item.seller}</p>
@@ -751,8 +805,13 @@ function CheckoutPage({ state, dispatch, s }) {
         <div style={{ background:s.card, borderRadius:14, padding:20, marginBottom:14, boxShadow:s.shadow }}>
           <h3 style={{ color:s.text, fontWeight:700, marginBottom:12 }}>Order Summary</h3>
           {state.cart.map(i=>(
-            <div key={i.id} style={{ display:"flex", justifyContent:"space-between", marginBottom:7 }}>
-              <span style={{ color:s.sub, fontSize:13 }}>{i.images?.[0]||i.image} {i.name} ×{i.qty}</span>
+            <div key={i.id} style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:7, gap:8 }}>
+              <span style={{ color:s.sub, fontSize:13, display:"flex", alignItems:"center", gap:6 }}>
+                <span style={{ width:22, height:22, borderRadius:6, overflow:"hidden", display:"inline-flex", alignItems:"center", justifyContent:"center", background:s.surface }}>
+                  <ProductImg src={i.images?.[0] || i.image} fontSize={14} />
+                </span>
+                {i.name} ×{i.qty}
+              </span>
               <span style={{ color:s.text, fontWeight:700, fontSize:13 }}>₦{(i.price*i.qty).toLocaleString()}</span>
             </div>
           ))}
@@ -800,7 +859,9 @@ function OrdersPage({ state, s }) {
               </div>
               {o.items.map(i=>(
                 <div key={i.id} style={{ display:"flex", gap:10, marginBottom:8, alignItems:"center" }}>
-                  <span style={{ fontSize:24 }}>{i.images?.[0]||i.image}</span>
+                  <div style={{ width:36, height:36, borderRadius:8, overflow:"hidden", background:s.surface, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
+                    <ProductImg src={i.images?.[0] || i.image} fontSize={20} />
+                  </div>
                   <div style={{ flex:1 }}><p style={{ color:s.text, fontWeight:600, margin:0, fontSize:14 }}>{i.name}</p><p style={{ color:s.sub, fontSize:12, margin:0 }}>Qty: {i.qty}</p></div>
                   <span style={{ color:s.text, fontWeight:700 }}>₦{(i.price*i.qty).toLocaleString()}</span>
                 </div>
@@ -841,7 +902,9 @@ function InboxPage({ state, dispatch, s }) {
                   style={{ background:s.card, borderRadius:14, padding:"14px 16px", marginBottom:10, cursor:"pointer", border:`1px solid ${s.border}`, boxShadow:s.shadow, display:"flex", alignItems:"center", gap:12 }}
                   onMouseEnter={e=>e.currentTarget.style.background=s.surface}
                   onMouseLeave={e=>e.currentTarget.style.background=s.card}>
-                  <div style={{ background:`linear-gradient(135deg,${s.gLight},${s.yLight})`, width:48, height:48, borderRadius:12, display:"flex", alignItems:"center", justifyContent:"center", fontSize:24, flexShrink:0 }}>{prod?.images?.[0]||"📦"}</div>
+                  <div style={{ background:`linear-gradient(135deg,${s.gLight},${s.yLight})`, width:48, height:48, borderRadius:12, display:"flex", alignItems:"center", justifyContent:"center", overflow:"hidden", flexShrink:0 }}>
+                    <ProductImg src={prod?.images?.[0]} fontSize={24} />
+                  </div>
                   <div style={{ flex:1, minWidth:0 }}>
                     <div style={{ display:"flex", justifyContent:"space-between", marginBottom:2 }}>
                       <span style={{ color:s.text, fontWeight:700, fontSize:14 }}>{other}</span>
@@ -897,7 +960,9 @@ function ChatPage({ state, dispatch, s }) {
       {/* Header */}
       <div style={{ background:s.card, borderBottom:`1px solid ${s.border}`, padding:"12px 16px", display:"flex", alignItems:"center", gap:12 }}>
         <button onClick={()=>dispatch({type:"SET_PAGE",payload:"inbox"})} style={{ background:"none", border:"none", color:s.sub, cursor:"pointer", fontSize:20, padding:0 }}>←</button>
-        <div style={{ background:`linear-gradient(135deg,${s.gLight},${s.yLight})`, width:40, height:40, borderRadius:10, display:"flex", alignItems:"center", justifyContent:"center", fontSize:20 }}>{prod?.images?.[0]||"📦"}</div>
+        <div style={{ background:`linear-gradient(135deg,${s.gLight},${s.yLight})`, width:40, height:40, borderRadius:10, display:"flex", alignItems:"center", justifyContent:"center", overflow:"hidden" }}>
+          <ProductImg src={prod?.images?.[0]} fontSize={20} />
+        </div>
         <div style={{ flex:1 }}>
           <p style={{ color:s.text, fontWeight:700, margin:0, fontSize:14 }}>{other}</p>
           <p style={{ color:s.green, margin:0, fontSize:12, fontWeight:600 }}>{convo.productName}</p>
@@ -1025,7 +1090,9 @@ function SellerDashboard({ state, dispatch, s }) {
           : <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(190px,1fr))", gap:14 }}>
               {myProducts.map(p=>(
                 <div key={p.id} style={{ background:s.card, borderRadius:14, padding:14, boxShadow:s.shadow }}>
-                  <div style={{ background:`linear-gradient(135deg,${s.gLight},${s.yLight})`, borderRadius:10, height:80, display:"flex", alignItems:"center", justifyContent:"center", fontSize:42, marginBottom:10 }}>{p.images[0]}</div>
+                  <div style={{ background:`linear-gradient(135deg,${s.gLight},${s.yLight})`, borderRadius:10, height:80, display:"flex", alignItems:"center", justifyContent:"center", overflow:"hidden", marginBottom:10 }}>
+                    <ProductImg src={p.images[0]} fontSize={42} />
+                  </div>
                   <p style={{ color:s.text, fontWeight:700, margin:"0 0 4px", fontSize:14 }}>{p.name}</p>
                   <p style={{ color:s.green, fontWeight:800, margin:0 }}>₦{p.price.toLocaleString()}</p>
                   <p style={{ color:s.sub, fontSize:11, margin:"2px 0 0" }}>{p.subcategory} · {p.city}</p>
@@ -1041,7 +1108,9 @@ function SellerDashboard({ state, dispatch, s }) {
             </div>
             {myConvos.slice(0,3).map(convo=>(
               <div key={convo.id} onClick={()=>dispatch({type:"OPEN_CHAT",payload:convo.id})} style={{ background:s.card, borderRadius:12, padding:"12px 14px", marginBottom:8, cursor:"pointer", border:`1px solid ${s.border}`, display:"flex", gap:10, alignItems:"center" }}>
-                <span style={{ fontSize:22 }}>{state.products.find(p=>p.id===convo.productId)?.images?.[0]||"📦"}</span>
+                <span style={{ width:22, height:22, borderRadius:6, overflow:"hidden", display:"inline-flex", alignItems:"center", justifyContent:"center" }}>
+                  <ProductImg src={state.products.find(p=>p.id===convo.productId)?.images?.[0]} fontSize={18} />
+                </span>
                 <div style={{ flex:1 }}><p style={{ color:s.text, fontWeight:700, margin:0, fontSize:13 }}>{convo.buyerName}</p><p style={{ color:s.sub, fontSize:12, margin:0 }}>{convo.lastMessage}</p></div>
                 <span style={{ color:s.sub }}>›</span>
               </div>
@@ -1057,24 +1126,100 @@ function SellerDashboard({ state, dispatch, s }) {
 function AddProductPage({ state, dispatch, s }) {
   const [step, setStep] = useState(1); // 1=details, 2=images
   const [form, setForm] = useState({ name:"", price:"", category:Object.keys(categoryData)[0], subcategory:"", description:"", stock:"", state:"", city:"" });
-  const [images, setImages] = useState([]);
-  const EMOJI_LIBRARY = ["📦","👗","👟","📱","💻","🍅","🍞","📚","🛋️","⚽","💄","🧴","📖","🛏️","🥊","📲","🚗","🏢","🫙","🧵","📺","💊","🪑","🧴","⚡","🏋️","🛒","👗","💡","🛁","🎮","🎵","🌿","🧺"];
+  const [images, setImages] = useState([]);   // base64 previews shown in the UI
+  const [files, setFiles] = useState([]);     // matching real File objects, uploaded on publish
+  const [uploading, setUploading] = useState(false);
+  const [publishing, setPublishing] = useState(false);
+  const fileInputRef = useRef(null);
   const subcats = categoryData[form.category]?.subcategories || [];
 
-  const addImage = (emoji) => {
-    if (images.includes(emoji)) return;
-    if (images.length >= 6) return;
-    setImages([...images, emoji]);
+  const handleFiles = async (fileList) => {
+    const picked = Array.from(fileList).filter(f => f.type.startsWith("image/"));
+    if (picked.length === 0) return;
+    const room = 6 - images.length;
+    if (room <= 0) return;
+    const toAdd = picked.slice(0, room);
+    setUploading(true);
+    try {
+      const previews = await Promise.all(toAdd.map(fileToBase64));
+      setImages(prev => [...prev, ...previews]);
+      setFiles(prev => [...prev, ...toAdd]);
+    } catch (err) {
+      console.error(err);
+      dispatch({ type:"NOTIFY", payload:"Couldn't read one of those photos, try again." });
+    } finally {
+      setUploading(false);
+    }
   };
-  const removeImage = (i) => setImages(images.filter((_,idx)=>idx!==i));
 
-  const submit = () => {
-    if (images.length < 2) { alert("Please add at least 2 product images to proceed."); return; }
+  const removeImage = (i) => {
+    setImages(prev => prev.filter((_,idx)=>idx!==i));
+    setFiles(prev => prev.filter((_,idx)=>idx!==i));
+  };
+
+  const submit = async () => {
+    if (images.length < 2) { alert("Please add at least 2 real photos of your product to proceed."); return; }
     if (!form.name||!form.price||!form.stock||!form.subcategory) { alert("Fill all required fields."); return; }
-    const p = { id:Date.now(), ...form, price:Number(form.price), stock:Number(form.stock), images, seller:state.user.storeName||state.user.name, sellerId:state.user.id, rating:5.0, postedAt:Date.now(), description:form.description||"No description provided." };
-    dispatch({ type:"ADD_PRODUCT", payload:p });
-    dispatch({ type:"NOTIFY", payload:`${form.name} listed successfully!` });
-    dispatch({ type:"SET_PAGE", payload:"seller-dashboard" });
+    if (!state.user) { alert("You need to be logged in to publish a listing."); return; }
+
+    setPublishing(true);
+    try {
+      // 1. Upload each real photo to the product-images bucket, collecting public URLs.
+      const uploadedUrls = [];
+      for (const file of files) {
+        const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+        const path = `${state.user.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+        const { error: upErr } = await supabase.storage.from("product-images").upload(path, file);
+        if (upErr) throw upErr;
+        const { data: urlData } = supabase.storage.from("product-images").getPublicUrl(path);
+        uploadedUrls.push(urlData.publicUrl);
+      }
+
+      // 2. Insert the new product row into Supabase.
+      const row = {
+        name: form.name,
+        price: Number(form.price),
+        category: form.category,
+        subcategory: form.subcategory,
+        description: form.description || "No description provided.",
+        stock: Number(form.stock),
+        state: form.state,
+        city: form.city,
+        seller: state.user.storeName || state.user.name,
+        seller_id: state.user.id,
+        image: uploadedUrls[0] || null,
+        images: uploadedUrls,
+        rating: 5,
+      };
+      const { data: inserted, error: insErr } = await supabase.from("products").insert(row).select().single();
+      if (insErr) throw insErr;
+
+      // 3. Reflect the newly created listing in local state immediately.
+      const newProduct = {
+        id: inserted.id,
+        name: inserted.name,
+        price: inserted.price,
+        category: inserted.category,
+        subcategory: inserted.subcategory,
+        seller: inserted.seller,
+        sellerId: inserted.seller_id,
+        images: (inserted.images && inserted.images.length > 0) ? inserted.images : (inserted.image ? [inserted.image] : []),
+        rating: inserted.rating ?? 5,
+        stock: inserted.stock,
+        state: inserted.state,
+        city: inserted.city,
+        description: inserted.description,
+        postedAt: inserted.created_at ? new Date(inserted.created_at).getTime() : Date.now(),
+      };
+      dispatch({ type:"ADD_PRODUCT", payload:newProduct });
+      dispatch({ type:"NOTIFY", payload:`${form.name} listed successfully!` });
+      dispatch({ type:"SET_PAGE", payload:"seller-dashboard" });
+    } catch (err) {
+      console.error(err);
+      dispatch({ type:"NOTIFY", payload:"Something went wrong publishing your listing. Please try again." });
+    } finally {
+      setPublishing(false);
+    }
   };
 
   return (
@@ -1082,7 +1227,7 @@ function AddProductPage({ state, dispatch, s }) {
       <div style={{ maxWidth:580, margin:"0 auto" }}>
         <button onClick={()=>dispatch({type:"SET_PAGE",payload:"seller-dashboard"})} style={{ background:"none", border:"none", color:s.sub, cursor:"pointer", marginBottom:14, fontSize:13 }}>← Back</button>
         <h2 style={{ color:s.text, fontWeight:800, marginBottom:4 }}>➕ List a Product</h2>
-        <p style={{ color:s.sub, fontSize:13, marginBottom:20 }}>Minimum 2 photos required before listing can be published</p>
+        <p style={{ color:s.sub, fontSize:13, marginBottom:20 }}>Minimum 2 real photos required before listing can be published</p>
 
         {/* Step tabs */}
         <div style={{ display:"flex", gap:8, marginBottom:20 }}>
@@ -1123,30 +1268,54 @@ function AddProductPage({ state, dispatch, s }) {
           {step===2 && (
             <>
               <div style={{ marginBottom:16 }}>
-                <p style={{ color:s.text, fontWeight:700, margin:"0 0 6px", fontSize:14 }}>Selected Photos ({images.length}/6) <span style={{ color:images.length<2?"#DC2626":s.green, fontWeight:800 }}>{images.length<2?"— need at least 2":"✓"}</span></p>
+                <p style={{ color:s.text, fontWeight:700, margin:"0 0 6px", fontSize:14 }}>Product Photos ({images.length}/6) <span style={{ color:images.length<2?"#DC2626":s.green, fontWeight:800 }}>{images.length<2?"— need at least 2":"✓"}</span></p>
                 {images.length > 0 ? (
                   <div style={{ display:"flex", gap:8, flexWrap:"wrap", marginBottom:12 }}>
                     {images.map((img,i)=>(
                       <div key={i} style={{ position:"relative" }}>
-                        <div style={{ background:s.surface, borderRadius:12, width:64, height:64, display:"flex", alignItems:"center", justifyContent:"center", fontSize:34, border:`2px solid ${i===0?s.green:s.border}` }}>{img}</div>
+                        <div style={{ background:s.surface, borderRadius:12, width:72, height:72, overflow:"hidden", display:"flex", alignItems:"center", justifyContent:"center", border:`2px solid ${i===0?s.green:s.border}` }}>
+                          <img src={img} alt="" style={{ width:"100%", height:"100%", objectFit:"cover" }} />
+                        </div>
                         {i===0 && <span style={{ position:"absolute", bottom:-6, left:"50%", transform:"translateX(-50%)", background:s.green, color:"#fff", borderRadius:20, padding:"1px 7px", fontSize:9, fontWeight:700, whiteSpace:"nowrap" }}>MAIN</span>}
-                        <button onClick={()=>removeImage(i)} style={{ position:"absolute", top:-6, right:-6, background:"#DC2626", color:"#fff", border:"none", borderRadius:"50%", width:18, height:18, cursor:"pointer", fontSize:11, display:"flex", alignItems:"center", justifyContent:"center", fontWeight:800 }}>×</button>
+                        <button onClick={()=>removeImage(i)} disabled={publishing} style={{ position:"absolute", top:-6, right:-6, background:"#DC2626", color:"#fff", border:"none", borderRadius:"50%", width:20, height:20, cursor:"pointer", fontSize:12, display:"flex", alignItems:"center", justifyContent:"center", fontWeight:800 }}>×</button>
                       </div>
                     ))}
                   </div>
-                ) : <div style={{ background:s.surface, borderRadius:12, padding:20, textAlign:"center", color:s.sub, fontSize:13, marginBottom:12 }}>No photos selected yet. Pick from below.</div>}
+                ) : <div style={{ background:s.surface, borderRadius:12, padding:20, textAlign:"center", color:s.sub, fontSize:13, marginBottom:12 }}>No photos uploaded yet. Add real photos of your product below.</div>}
                 <p style={{ color:s.sub, fontSize:12, margin:"0 0 10px" }}>First photo will be the main cover image on your advert</p>
               </div>
-              <p style={{ color:s.text, fontWeight:700, margin:"0 0 8px", fontSize:14 }}>Choose Product Emojis as Photos</p>
-              <div style={{ display:"flex", flexWrap:"wrap", gap:8, marginBottom:20 }}>
-                {EMOJI_LIBRARY.map(e=>(
-                  <button key={e} onClick={()=>addImage(e)} style={{ fontSize:24, background:images.includes(e)?s.gLight:s.surface, border:`2px solid ${images.includes(e)?s.green:s.border}`, borderRadius:10, width:48, height:48, cursor:images.length>=6&&!images.includes(e)?"not-allowed":"pointer", opacity:images.length>=6&&!images.includes(e)?0.4:1 }}>{e}</button>
-                ))}
-              </div>
+
+              {/* Real upload */}
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                multiple
+                capture="environment"
+                style={{ display:"none" }}
+                onChange={(e) => { handleFiles(e.target.files); e.target.value = ""; }}
+              />
+              <button
+                onClick={() => fileInputRef.current?.click()}
+                disabled={images.length >= 6 || uploading || publishing}
+                style={{
+                  display:"flex", alignItems:"center", justifyContent:"center", gap:8, width:"100%",
+                  background: images.length >= 6 ? s.surface : s.gLight,
+                  color: images.length >= 6 ? s.sub : s.green,
+                  border:`2px dashed ${images.length >= 6 ? s.border : s.green}`,
+                  borderRadius:12, padding:"18px 0", fontWeight:700, fontSize:14, marginBottom:20,
+                  cursor: images.length >= 6 ? "not-allowed" : "pointer",
+                }}>
+                📷 {uploading ? "Reading photos…" : images.length >= 6 ? "Maximum 6 photos reached" : "Upload Photos from Device / Camera"}
+              </button>
+
               <div style={{ display:"flex", gap:10 }}>
-                <button onClick={()=>setStep(1)} style={{...sBtn(s),flex:1}}>← Back</button>
-                <button onClick={submit} style={{ flex:2, background:images.length>=2?s.green:"#9CA3AF", color:"#fff", border:"none", borderRadius:12, padding:"13px 0", fontWeight:800, fontSize:15, cursor:images.length>=2?"pointer":"not-allowed" }}>
-                  {images.length>=2?"🚀 Publish Listing":`Need ${2-images.length} more photo${2-images.length!==1?"s":""}`}
+                <button onClick={()=>setStep(1)} disabled={publishing} style={{...sBtn(s),flex:1}}>← Back</button>
+                <button
+                  onClick={submit}
+                  disabled={images.length<2 || publishing}
+                  style={{ flex:2, background: images.length>=2 && !publishing ? s.green : "#9CA3AF", color:"#fff", border:"none", borderRadius:12, padding:"13px 0", fontWeight:800, fontSize:15, cursor: images.length>=2 && !publishing ? "pointer" : "not-allowed" }}>
+                  {publishing ? "Publishing…" : images.length>=2 ? "🚀 Publish Listing" : `Need ${2-images.length} more photo${2-images.length!==1?"s":""}`}
                 </button>
               </div>
             </>
@@ -1162,10 +1331,36 @@ export default function App() {
   const [state, dispatch] = useReducer(reducer, initialState);
   const s = getS(state.darkMode);
 
+  // Load real listings from Supabase on startup and merge them into state,
+  // newest first, ahead of the local demo catalogue.
   useEffect(() => {
-  supabase.from("products").select("*").then(({ data, error }) => {
-    console.log("Supabase test:", data, error);
-  });
+    let cancelled = false;
+    supabase
+      .from("products")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .then(({ data, error }) => {
+        if (error) { console.error("Failed to load products from Supabase:", error); return; }
+        if (cancelled || !data) return;
+        const mapped = data.map(row => ({
+          id: row.id,
+          name: row.name,
+          price: row.price,
+          category: row.category,
+          subcategory: row.subcategory,
+          seller: row.seller,
+          sellerId: row.seller_id,
+          images: (row.images && row.images.length > 0) ? row.images : (row.image ? [row.image] : []),
+          rating: row.rating ?? 5,
+          stock: row.stock,
+          state: row.state,
+          city: row.city,
+          description: row.description,
+          postedAt: row.created_at ? new Date(row.created_at).getTime() : Date.now(),
+        }));
+        dispatch({ type: "SET_REMOTE_PRODUCTS", payload: mapped });
+      });
+    return () => { cancelled = true; };
   }, []);
 
   useEffect(() => {
