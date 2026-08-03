@@ -1,5 +1,19 @@
 import { supabase } from "./supabase";
 import { useState, useEffect, useReducer, useRef } from "react";
+import aone from "./assets/aone.png";
+import aone1 from "./assets/aone1.png";
+
+// Category images — add these files to /src/assets/ with these exact names
+import foodImg from "./assets/food.png";
+import fashionImg from "./assets/fashion.png";
+import electronicsImg from "./assets/electronics.png";
+import beautyImg from "./assets/beauty.png";
+import booksImg from "./assets/books.png";
+import homeImg from "./assets/home.png";
+import sportsImg from "./assets/sports.png";
+import phonesImg from "./assets/phones.png";
+import vehiclesImg from "./assets/vehicles.png";
+import propertiesImg from "./assets/properties.png";
 
 // ─── DATA ─────────────────────────────────────────────────────────────────────
 const NIGERIAN_STATES = [
@@ -25,43 +39,43 @@ const CITIES_BY_STATE = {
 
 const categoryData = {
   "Food & Groceries": {
-    icon: "🛒", color: "#16A34A",
+    icon: foodImg, color: "#16A34A",
     subcategories: ["Fresh Produce","Grains & Cereals","Cooking Oil & Spices","Beverages","Snacks & Confectionery","Dairy & Eggs","Frozen Foods","Organic & Natural"],
   },
   "Fashion": {
-    icon: "👗", color: "#9333EA",
+    icon: fashionImg, color: "#9333EA",
     subcategories: ["Men's Clothing","Women's Clothing","Children's Clothing","Shoes & Footwear","Bags & Purses","Accessories & Jewelry","Traditional Attire","Sportswear"],
   },
   "Electronics": {
-    icon: "⚡", color: "#2563EB",
+    icon: electronicsImg, color: "#2563EB",
     subcategories: ["Televisions","Laptops & Computers","Audio & Sound","Cameras","Home Appliances","Gaming","Cables & Accessories","Smart Devices"],
   },
   "Health & Beauty": {
-    icon: "💄", color: "#EC4899",
+    icon: beautyImg, color: "#EC4899",
     subcategories: ["Skincare","Hair Care","Fragrances","Vitamins & Supplements","Medical Supplies","Oral Care","Baby Care","Men's Grooming"],
   },
   "Books & Education": {
-    icon: "📚", color: "#D97706",
+    icon: booksImg, color: "#D97706",
     subcategories: ["Textbooks","Religious Books","Fiction & Literature","Children's Books","Professional & Career","Stationery","Online Courses","Magazines"],
   },
   "Home & Living": {
-    icon: "🏠", color: "#0891B2",
+    icon: homeImg, color: "#0891B2",
     subcategories: ["Furniture","Bedding & Pillows","Kitchen & Cookware","Cleaning Supplies","Décor & Artwork","Lighting","Garden & Outdoor","Storage & Organisation"],
   },
   "Sports": {
-    icon: "🏋️", color: "#EA580C",
+    icon: sportsImg, color: "#EA580C",
     subcategories: ["Football","Basketball & Tennis","Gym & Fitness","Outdoor & Camping","Swimming","Cycling","Martial Arts","Sports Nutrition"],
   },
   "Phones & Tablets": {
-    icon: "📱", color: "#7C3AED",
+    icon: phonesImg, color: "#7C3AED",
     subcategories: ["Android Phones","iPhones","Tablets","Phone Cases","Screen Protectors","Chargers & Cables","Power Banks","SIM & Data"],
   },
   "Vehicles": {
-    icon: "🚗", color: "#1D4ED8",
+    icon: vehiclesImg, color: "#1D4ED8",
     subcategories: ["Cars","Motorcycles","Trucks & Buses","Spare Parts","Tyres & Rims","Car Accessories","Boats","Bicycles"],
   },
   "Properties": {
-    icon: "🏢", color: "#064E3B",
+    icon: propertiesImg, color: "#064E3B",
     subcategories: ["Houses for Sale","Houses for Rent","Land","Commercial Property","Short Stays","Student Housing","Office Space","Warehouses"],
   },
 };
@@ -69,24 +83,24 @@ const categoryData = {
 // NOTE: demo product ids are offset into the 900000s so they never collide
 // with real bigint ids coming back from the Supabase `products` table.
 const allProducts = [
-  { id:900001, name:"Fresh Tomatoes (10kg)", price:3200, category:"Food & Groceries", subcategory:"Fresh Produce", seller:"FarmFresh NG", sellerId:2, images:["🍅","🍅"], rating:4.5, stock:50, state:"Lagos", city:"Surulere", postedAt: Date.now()-86400000*2, description:"Fresh farm tomatoes, harvested daily. Perfect for cooking and market resale." },
-  { id:900002, name:"Nike Air Max 270", price:45000, category:"Fashion", subcategory:"Shoes & Footwear", seller:"StyleHub Lagos", sellerId:2, images:["👟","👟"], rating:4.8, stock:20, state:"Lagos", city:"Lekki", postedAt: Date.now()-3600000*5, description:"Original Nike Air Max 270. Available in sizes 40-45. UK-used, excellent condition." },
-  { id:900003, name:'Samsung 43" Smart TV', price:280000, category:"Electronics", subcategory:"Televisions", seller:"TechZone Abuja", sellerId:2, images:["📺","📺"], rating:4.6, stock:8, state:"FCT - Abuja", city:"Wuse", postedAt: Date.now()-86400000, description:"Brand new Samsung Smart TV. 4K resolution, Netflix & YouTube built-in." },
-  { id:900004, name:"Paracetamol 500mg (100tabs)", price:350, category:"Health & Beauty", subcategory:"Medical Supplies", seller:"PharmaDirect", sellerId:2, images:["💊","💊"], rating:4.9, stock:200, state:"Oyo", city:"Ibadan North", postedAt: Date.now()-86400000*4, description:"Standard paracetamol tablets. NAFDAC approved. In-store pickup available." },
-  { id:900005, name:"WAEC English Textbook", price:3500, category:"Books & Education", subcategory:"Textbooks", seller:"LearnNow", sellerId:2, images:["📚","📚"], rating:4.3, stock:100, state:"Anambra", city:"Onitsha", postedAt: Date.now()-86400000*7, description:"Complete WAEC syllabus English language textbook, 2023 edition." },
-  { id:900006, name:"L-Shape Dining Set (6-seater)", price:95000, category:"Home & Living", subcategory:"Furniture", seller:"HomeCraft NG", sellerId:2, images:["🪑","🪑"], rating:4.4, stock:12, state:"Delta", city:"Warri", postedAt: Date.now()-86400000*3, description:"Premium wooden dining set. Delivery available in Delta and Edo states." },
-  { id:900007, name:"Arsenal 2024 Jersey", price:12000, category:"Sports", subcategory:"Football", seller:"SportZone", sellerId:2, images:["⚽","⚽"], rating:4.7, stock:35, state:"Lagos", city:"Ikeja", postedAt: Date.now()-3600000*12, description:"Official Arsenal home kit 2023/2024. All sizes available. Grade A quality." },
-  { id:900008, name:"iPhone 15 Silicone Case", price:2500, category:"Phones & Tablets", subcategory:"Phone Cases", seller:"AccessoryKing", sellerId:2, images:["📱","📱"], rating:4.2, stock:150, state:"Kano", city:"Kano Municipal", postedAt: Date.now()-86400000*5, description:"Premium silicone case for iPhone 15. Multiple colours. MagSafe compatible." },
-  { id:900009, name:"Groundnut Oil 5L", price:6500, category:"Food & Groceries", subcategory:"Cooking Oil & Spices", seller:"FarmFresh NG", sellerId:2, images:["🫙","🫙"], rating:4.6, stock:80, state:"Lagos", city:"Mushin", postedAt: Date.now()-86400000*1, description:"Pure refined groundnut oil. No additives. Bulk orders welcome." },
-  { id:900010, name:"Ankara Fabric (6 yards)", price:8500, category:"Fashion", subcategory:"Traditional Attire", seller:"FabricWorld", sellerId:2, images:["🧵","🧵"], rating:4.8, stock:60, state:"Enugu", city:"Onitsha", postedAt: Date.now()-86400000*6, description:"Quality Ankara fabric. Colourfast, machine washable. Various patterns available." },
-  { id:900011, name:"Dell Laptop Stand (Adjustable)", price:7500, category:"Electronics", subcategory:"Laptops & Computers", seller:"TechZone Abuja", sellerId:2, images:["💻","💻"], rating:4.5, stock:45, state:"FCT - Abuja", city:"Garki", postedAt: Date.now()-3600000*8, description:"Ergonomic aluminum laptop stand. Compatible with all laptops up to 17 inches." },
-  { id:900012, name:"Pure Shea Butter 500g", price:1200, category:"Health & Beauty", subcategory:"Skincare", seller:"NaturalGlow", sellerId:2, images:["🧴","🧴"], rating:4.7, stock:90, state:"Rivers", city:"Port Harcourt", postedAt: Date.now()-86400000*2, description:"100% unrefined raw shea butter. Sourced from northern Nigeria. Wholesale available." },
-  { id:900013, name:"Children's Illustrated Bible", price:4200, category:"Books & Education", subcategory:"Religious Books", seller:"LearnNow", sellerId:2, images:["📖","📖"], rating:5.0, stock:70, state:"Oyo", city:"Ibadan North", postedAt: Date.now()-86400000*8, description:"Full-colour illustrated Bible for children ages 4-12. Hardcover." },
-  { id:900014, name:"King-Size Bedsheet Set", price:15000, category:"Home & Living", subcategory:"Bedding & Pillows", seller:"HomeCraft NG", sellerId:2, images:["🛏️","🛏️"], rating:4.3, stock:30, state:"Edo", city:"Benin City", postedAt: Date.now()-3600000*20, description:"Luxury 600-thread cotton bedsheet set. Includes 2 pillowcases. King size." },
-  { id:900015, name:"Pro Gym Gloves (Pair)", price:4500, category:"Sports", subcategory:"Gym & Fitness", seller:"SportZone", sellerId:2, images:["🥊","🥊"], rating:4.6, stock:55, state:"Lagos", city:"Victoria Island", postedAt: Date.now()-86400000*9, description:"Anti-slip gym gloves with wrist support. Ideal for weightlifting." },
-  { id:900016, name:"Tecno Spark 20 (128GB)", price:120000, category:"Phones & Tablets", subcategory:"Android Phones", seller:"PhoneWorld", sellerId:2, images:["📲","📲"], rating:4.4, stock:18, state:"Kano", city:"Fagge", postedAt: Date.now()-3600000*6, description:"Brand new Tecno Spark 20. 128GB storage, 8GB RAM. With accessories." },
-  { id:900017, name:"Toyota Camry 2015", price:6500000, category:"Vehicles", subcategory:"Cars", seller:"AutoDeal NG", sellerId:2, images:["🚗","🚗"], rating:4.2, stock:1, state:"Lagos", city:"Lagos Island", postedAt: Date.now()-3600000*3, description:"2015 Toyota Camry LE. Foreign-used (USA). Full option, leather seats, DVD." },
-  { id:900018, name:"3-Bedroom Flat (Rent)", price:800000, category:"Properties", subcategory:"Houses for Rent", seller:"HomeFinders NG", sellerId:2, images:["🏢","🏢"], rating:4.0, stock:1, state:"FCT - Abuja", city:"Gwarinpa", postedAt: Date.now()-86400000*14, description:"Spacious 3-bedroom flat. 2 bathrooms, tiled, security. Annual rent ₦800,000." },
+  { id:900001, name:"Fresh Tomatoes (10kg)", price:3200, category:"Food & Groceries", subcategory:"Fresh Produce", seller:"FarmFresh NG", sellerId:2, images:["🍅","🍅"], rating:4.5, stock:50, state:"Lagos", city:"Surulere", condition:"New", postedAt: Date.now()-86400000*2, description:"Fresh farm tomatoes, harvested daily. Perfect for cooking and market resale." },
+  { id:900002, name:"Nike Air Max 270", price:45000, category:"Fashion", subcategory:"Shoes & Footwear", seller:"StyleHub Lagos", sellerId:2, images:["👟","👟"], rating:4.8, stock:20, state:"Lagos", city:"Lekki", condition:"Used", postedAt: Date.now()-3600000*5, description:"Original Nike Air Max 270. Available in sizes 40-45. UK-used, excellent condition." },
+  { id:900003, name:'Samsung 43" Smart TV', price:280000, category:"Electronics", subcategory:"Televisions", seller:"TechZone Abuja", sellerId:2, images:["📺","📺"], rating:4.6, stock:8, state:"FCT - Abuja", city:"Wuse", condition:"New", postedAt: Date.now()-86400000, description:"Brand new Samsung Smart TV. 4K resolution, Netflix & YouTube built-in." },
+  { id:900004, name:"Paracetamol 500mg (100tabs)", price:350, category:"Health & Beauty", subcategory:"Medical Supplies", seller:"PharmaDirect", sellerId:2, images:["💊","💊"], rating:4.9, stock:200, state:"Oyo", city:"Ibadan North", condition:"New", postedAt: Date.now()-86400000*4, description:"Standard paracetamol tablets. NAFDAC approved. In-store pickup available." },
+  { id:900005, name:"WAEC English Textbook", price:3500, category:"Books & Education", subcategory:"Textbooks", seller:"LearnNow", sellerId:2, images:["📚","📚"], rating:4.3, stock:100, state:"Anambra", city:"Onitsha", condition:"New", postedAt: Date.now()-86400000*7, description:"Complete WAEC syllabus English language textbook, 2023 edition." },
+  { id:900006, name:"L-Shape Dining Set (6-seater)", price:95000, category:"Home & Living", subcategory:"Furniture", seller:"HomeCraft NG", sellerId:2, images:["🪑","🪑"], rating:4.4, stock:12, state:"Delta", city:"Warri", condition:"New", postedAt: Date.now()-86400000*3, description:"Premium wooden dining set. Delivery available in Delta and Edo states." },
+  { id:900007, name:"Arsenal 2024 Jersey", price:12000, category:"Sports", subcategory:"Football", seller:"SportZone", sellerId:2, images:["⚽","⚽"], rating:4.7, stock:35, state:"Lagos", city:"Ikeja", condition:"New", postedAt: Date.now()-3600000*12, description:"Official Arsenal home kit 2023/2024. All sizes available. Grade A quality." },
+  { id:900008, name:"iPhone 15 Silicone Case", price:2500, category:"Phones & Tablets", subcategory:"Phone Cases", seller:"AccessoryKing", sellerId:2, images:["📱","📱"], rating:4.2, stock:150, state:"Kano", city:"Kano Municipal", condition:"New", postedAt: Date.now()-86400000*5, description:"Premium silicone case for iPhone 15. Multiple colours. MagSafe compatible." },
+  { id:900009, name:"Groundnut Oil 5L", price:6500, category:"Food & Groceries", subcategory:"Cooking Oil & Spices", seller:"FarmFresh NG", sellerId:2, images:["🫙","🫙"], rating:4.6, stock:80, state:"Lagos", city:"Mushin", condition:"New", postedAt: Date.now()-86400000*1, description:"Pure refined groundnut oil. No additives. Bulk orders welcome." },
+  { id:900010, name:"Ankara Fabric (6 yards)", price:8500, category:"Fashion", subcategory:"Traditional Attire", seller:"FabricWorld", sellerId:2, images:["🧵","🧵"], rating:4.8, stock:60, state:"Enugu", city:"Onitsha", condition:"New", postedAt: Date.now()-86400000*6, description:"Quality Ankara fabric. Colourfast, machine washable. Various patterns available." },
+  { id:900011, name:"Dell Laptop Stand (Adjustable)", price:7500, category:"Electronics", subcategory:"Laptops & Computers", seller:"TechZone Abuja", sellerId:2, images:["💻","💻"], rating:4.5, stock:45, state:"FCT - Abuja", city:"Garki", condition:"New", postedAt: Date.now()-3600000*8, description:"Ergonomic aluminum laptop stand. Compatible with all laptops up to 17 inches." },
+  { id:900012, name:"Pure Shea Butter 500g", price:1200, category:"Health & Beauty", subcategory:"Skincare", seller:"NaturalGlow", sellerId:2, images:["🧴","🧴"], rating:4.7, stock:90, state:"Rivers", city:"Port Harcourt", condition:"New", postedAt: Date.now()-86400000*2, description:"100% unrefined raw shea butter. Sourced from northern Nigeria. Wholesale available." },
+  { id:900013, name:"Children's Illustrated Bible", price:4200, category:"Books & Education", subcategory:"Religious Books", seller:"LearnNow", sellerId:2, images:["📖","📖"], rating:5.0, stock:70, state:"Oyo", city:"Ibadan North", condition:"New", postedAt: Date.now()-86400000*8, description:"Full-colour illustrated Bible for children ages 4-12. Hardcover." },
+  { id:900014, name:"King-Size Bedsheet Set", price:15000, category:"Home & Living", subcategory:"Bedding & Pillows", seller:"HomeCraft NG", sellerId:2, images:["🛏️","🛏️"], rating:4.3, stock:30, state:"Edo", city:"Benin City", condition:"New", postedAt: Date.now()-3600000*20, description:"Luxury 600-thread cotton bedsheet set. Includes 2 pillowcases. King size." },
+  { id:900015, name:"Pro Gym Gloves (Pair)", price:4500, category:"Sports", subcategory:"Gym & Fitness", seller:"SportZone", sellerId:2, images:["🥊","🥊"], rating:4.6, stock:55, state:"Lagos", city:"Victoria Island", condition:"New", postedAt: Date.now()-86400000*9, description:"Anti-slip gym gloves with wrist support. Ideal for weightlifting." },
+  { id:900016, name:"Tecno Spark 20 (128GB)", price:120000, category:"Phones & Tablets", subcategory:"Android Phones", seller:"PhoneWorld", sellerId:2, images:["📲","📲"], rating:4.4, stock:18, state:"Kano", city:"Fagge", condition:"New", postedAt: Date.now()-3600000*6, description:"Brand new Tecno Spark 20. 128GB storage, 8GB RAM. With accessories." },
+  { id:900017, name:"Toyota Camry 2015", price:6500000, category:"Vehicles", subcategory:"Cars", seller:"AutoDeal NG", sellerId:2, images:["🚗","🚗"], rating:4.2, stock:1, state:"Lagos", city:"Lagos Island", condition:"Used", postedAt: Date.now()-3600000*3, description:"2015 Toyota Camry LE. Foreign-used (USA). Full option, leather seats, DVD." },
+  { id:900018, name:"3-Bedroom Flat (Rent)", price:800000, category:"Properties", subcategory:"Houses for Rent", seller:"HomeFinders NG", sellerId:2, images:["🏢","🏢"], rating:4.0, stock:1, state:"FCT - Abuja", city:"Gwarinpa", condition:"Used", postedAt: Date.now()-86400000*14, description:"Spacious 3-bedroom flat. 2 bathrooms, tiled, security. Annual rent ₦800,000." },
 ];
 
 // ─── INITIAL STATE ────────────────────────────────────────────────────────────
@@ -245,6 +259,25 @@ function ProductImg({ src, fontSize = 40 }) {
   return <span style={{ fontSize, lineHeight:1 }}>{src || "📦"}</span>;
 }
 
+// Small "New" / "Used" pill, meant to sit in the top-left corner of a
+// product image so buyers see condition at a glance without clicking in.
+function ConditionBadge({ condition, s }) {
+  if (!condition) return null;
+  const isNew = condition === "New";
+  return (
+    <span style={{
+      position:"absolute", top:8, left:8,
+      background: isNew ? s.green : "#D97706",
+      color:"#fff", fontSize:10, fontWeight:800,
+      borderRadius:20, padding:"3px 9px",
+      boxShadow:"0 1px 4px rgba(0,0,0,0.25)",
+      letterSpacing:"0.3px",
+    }}>
+      {isNew ? "✨ NEW" : "♻️ USED"}
+    </span>
+  );
+}
+
 // ─── TOAST ────────────────────────────────────────────────────────────────────
 function Toast({ msg, onClose }) {
   useEffect(() => { const t = setTimeout(onClose, 3000); return () => clearTimeout(t); }, [onClose]);
@@ -261,8 +294,8 @@ function Topbar({ state, dispatch, s }) {
   return (
     <nav style={{ background:s.nav, padding:"0 14px", display:"flex", alignItems:"center", justifyContent:"space-between", height:58, position:"sticky", top:0, zIndex:200, boxShadow:"0 2px 8px rgba(0,0,0,0.25)", gap:8 }}>
       <button onClick={() => dispatch({ type:"SET_PAGE", payload:"home" })} style={{ background:"none", border:"none", cursor:"pointer", display:"flex", alignItems:"center", gap:8 }}>
-        <span style={{ color:"#EAB308", fontSize:20, fontWeight:900 }}>🛍️</span>
-        <span style={{ color:"#fff", fontSize:18, fontWeight:900, letterSpacing:"-0.5px" }}>A-one</span>
+        <img src={aone} alt="A-one logo" style={{ height:100, width:"auto", display:"block" }} />
+        <span style={{ color:"#fff", fontSize:18, fontWeight:900, letterSpacing:"-0.5px" }}></span>
       </button>
       <div style={{ display:"flex", alignItems:"center", gap:6, flexWrap:"wrap" }}>
         {/* Dark mode */}
@@ -293,6 +326,55 @@ function Topbar({ state, dispatch, s }) {
         )}
       </div>
     </nav>
+  );
+}
+
+// ─── RECENT LISTINGS — continuous auto-scrolling carousel ────────────────────
+function RecentListingsCarousel({ state, dispatch, s }) {
+  const recent = [...state.products].sort((a,b) => b.postedAt - a.postedAt).slice(0, 12);
+  if (recent.length === 0) return null;
+  // Duplicate the track so the CSS animation can loop seamlessly at -50%.
+  const track = [...recent, ...recent];
+
+  return (
+    <div style={{ marginTop:30, background:s.card, borderRadius:16, padding:"18px 0 20px", boxShadow:s.shadow, overflow:"hidden" }}>
+      <h3 style={{ color:s.text, fontWeight:800, marginBottom:14, fontSize:16, padding:"0 20px" }}>🔥 Recent Listings</h3>
+      <style>{`
+        @keyframes recentScroll {
+          from { transform: translateX(0); }
+          to   { transform: translateX(-50%); }
+        }
+        .recent-track {
+          display: flex;
+          gap: 16px;
+          width: max-content;
+          padding: 0 20px;
+          animation: recentScroll 45s linear infinite;
+        }
+        .recent-track:hover { animation-play-state: paused; }
+      `}</style>
+      <div className="recent-track">
+        {track.map((p, idx) => (
+          <div
+            key={`${p.id}-${idx}`}
+            onClick={() => dispatch({ type:"VIEW_PRODUCT", payload:p.id })}
+            style={{ flexShrink:0, width:170, cursor:"pointer" }}
+          >
+            <div style={{ position:"relative", background:`linear-gradient(135deg,${s.gLight},${s.yLight})`, borderRadius:14, height:130, display:"flex", alignItems:"center", justifyContent:"center", overflow:"hidden", marginBottom:8 }}>
+              <ProductImg src={p.images[0]} fontSize={70} />
+              <ConditionBadge condition={p.condition} s={s} />
+            </div>
+            <p style={{ color:s.text, fontWeight:700, fontSize:13, margin:"0 0 3px", lineHeight:1.3, overflow:"hidden", display:"-webkit-box", WebkitLineClamp:2, WebkitBoxOrient:"vertical", minHeight:34 }}>{p.name}</p>
+            <p style={{ color:s.green, fontWeight:800, fontSize:15, margin:"0 0 4px" }}>₦{p.price.toLocaleString()}</p>
+            <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+              <span style={{ color:s.sub, fontSize:11 }}>★ {p.rating}</span>
+              <span style={{ color:s.sub, fontSize:11 }}>📍 {p.city}</span>
+            </div>
+            <p style={{ color:s.sub, fontSize:10, margin:"2px 0 0" }}>{p.stock} in stock</p>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -361,31 +443,16 @@ function HomePage({ state, dispatch, s }) {
                   style={{ background:s.card, border:`1.5px solid ${s.border}`, borderRadius:16, padding:"18px 8px 14px", cursor:"pointer", display:"flex", flexDirection:"column", alignItems:"center", gap:8, boxShadow:s.shadow, transition:"all 0.18s" }}
                   onMouseEnter={e => { e.currentTarget.style.transform="translateY(-3px)"; e.currentTarget.style.borderColor=cat.color; }}
                   onMouseLeave={e => { e.currentTarget.style.transform="translateY(0)"; e.currentTarget.style.borderColor=s.border; }}>
-                  <span style={{ fontSize:32 }}>{cat.icon}</span>
+                  <img src={cat.icon} alt={key} style={{ width:40, height:40, objectFit:"contain" }} />
                   <span style={{ color:s.text, fontSize:12, fontWeight:700, textAlign:"center", lineHeight:1.3 }}>{key}</span>
-                  <span style={{ color:s.sub, fontSize:10 }}>{cat.subcategories.length} types</span>
                 </button>
               );
             })}
           </div>
         ))}
 
-        {/* Recent activity strip */}
-        <div style={{ marginTop:30, background:s.card, borderRadius:16, padding:"18px 20px", boxShadow:s.shadow }}>
-          <h3 style={{ color:s.text, fontWeight:800, marginBottom:14, fontSize:16 }}>🔥 Recent Listings</h3>
-          <div style={{ display:"flex", gap:12, overflowX:"auto", paddingBottom:6 }}>
-            {[...state.products].sort((a,b) => b.postedAt - a.postedAt).slice(0,8).map(p => (
-              <div key={p.id} onClick={() => dispatch({ type:"VIEW_PRODUCT", payload:p.id })} style={{ flexShrink:0, width:130, cursor:"pointer" }}>
-                <div style={{ background:`linear-gradient(135deg,${s.gLight},${s.yLight})`, borderRadius:12, height:90, display:"flex", alignItems:"center", justifyContent:"center", overflow:"hidden", marginBottom:6 }}>
-                  <ProductImg src={p.images[0]} fontSize={40} />
-                </div>
-                <p style={{ color:s.text, fontWeight:700, fontSize:12, margin:"0 0 2px", lineHeight:1.3, overflow:"hidden", display:"-webkit-box", WebkitLineClamp:2, WebkitBoxOrient:"vertical" }}>{p.name}</p>
-                <p style={{ color:s.green, fontWeight:800, fontSize:13, margin:0 }}>₦{p.price.toLocaleString()}</p>
-                <p style={{ color:s.sub, fontSize:10, margin:0 }}>📍 {p.city}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+        {/* Recent listings — continuous auto-scrolling carousel */}
+        <RecentListingsCarousel state={state} dispatch={dispatch} s={s} />
       </div>
     </div>
   );
@@ -409,7 +476,7 @@ function SubcategoriesPage({ state, dispatch, s }) {
       <div style={{ background:`linear-gradient(135deg, ${cat.color}DD, ${cat.color}88)`, padding:"28px 20px" }}>
         <button onClick={() => dispatch({ type:"SET_PAGE", payload:"home" })} style={{ background:"rgba(255,255,255,0.2)", border:"none", color:"#fff", borderRadius:8, padding:"6px 14px", cursor:"pointer", fontSize:13, marginBottom:14, fontWeight:600 }}>← Home</button>
         <div style={{ display:"flex", alignItems:"center", gap:14 }}>
-          <span style={{ fontSize:48 }}>{cat.icon}</span>
+          <img src={cat.icon} alt={state.activeCategory} style={{ width:56, height:56, objectFit:"contain" }} />
           <div>
             <h2 style={{ color:"#fff", fontWeight:900, fontSize:24, margin:0 }}>{state.activeCategory}</h2>
             <p style={{ color:"rgba(255,255,255,0.85)", margin:0, fontSize:14 }}>Choose a subcategory to browse listings</p>
@@ -509,7 +576,7 @@ function ProductsPage({ state, dispatch, s }) {
             <p style={{ fontSize:13 }}>Try a different location or clear your filters</p>
           </div>
         ) : (
-          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill, minmax(210px, 1fr))", gap:16 }}>
+          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill, minmax(240px, 1fr))", gap:18 }}>
             {products.map(p => <ProductCard key={p.id} p={p} state={state} dispatch={dispatch} s={s} />)}
           </div>
         )}
@@ -541,13 +608,14 @@ function ProductCard({ p, state, dispatch, s }) {
         cursor: "pointer",
       }}
     >
-      <div style={{ background:`linear-gradient(135deg,${s.gLight},${s.yLight})`, height:140, display:"flex", alignItems:"center", justifyContent:"center", overflow:"hidden" }}>
-        <ProductImg src={p.images[0]} fontSize={54} />
+      <div style={{ position:"relative", background:`linear-gradient(135deg,${s.gLight},${s.yLight})`, height:175, display:"flex", alignItems:"center", justifyContent:"center", overflow:"hidden" }}>
+        <ProductImg src={p.images[0]} fontSize={64} />
+        <ConditionBadge condition={p.condition} s={s} />
       </div>
-      <div style={{ padding:"12px 14px" }}>
-        <p style={{ color:s.text, fontWeight:700, fontSize:13, margin:"0 0 4px", lineHeight:1.3, overflow:"hidden", display:"-webkit-box", WebkitLineClamp:2, WebkitBoxOrient:"vertical", minHeight:34 }}>{p.name}</p>
-        <p style={{ color:s.green, fontWeight:800, fontSize:16, margin:"0 0 6px" }}>₦{p.price.toLocaleString()}</p>
-        <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:8 }}>
+      <div style={{ padding:"14px 16px" }}>
+        <p style={{ color:s.text, fontWeight:700, fontSize:14, margin:"0 0 5px", lineHeight:1.3, overflow:"hidden", display:"-webkit-box", WebkitLineClamp:2, WebkitBoxOrient:"vertical", minHeight:36 }}>{p.name}</p>
+        <p style={{ color:s.green, fontWeight:800, fontSize:17, margin:"0 0 7px" }}>₦{p.price.toLocaleString()}</p>
+        <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:6 }}>
           <span style={{ color:s.sub, fontSize:11 }}>📍 {p.city}</span>
           <span style={{ color:s.sub, fontSize:11 }}>★ {p.rating}</span>
         </div>
@@ -555,7 +623,7 @@ function ProductCard({ p, state, dispatch, s }) {
           <span style={{ color:s.sub, fontSize:10 }}>{timeAgo}</span>
           <button
             onClick={(e) => { e.stopPropagation(); dispatch({ type:"ADD_TO_CART", payload:p }); dispatch({ type:"NOTIFY", payload:`${p.name} added to cart!` }); }}
-            style={{ background: inCart ? s.gLight : s.green, color: inCart ? s.green : "#fff", border:"none", borderRadius:8, padding:"5px 10px", fontSize:11, fontWeight:700, cursor:"pointer" }}>
+            style={{ background: inCart ? s.gLight : s.green, color: inCart ? s.green : "#fff", border:"none", borderRadius:8, padding:"6px 11px", fontSize:11, fontWeight:700, cursor:"pointer" }}>
             {inCart ? "✓ In Cart" : "+ Cart"}
           </button>
         </div>
@@ -599,8 +667,9 @@ function ProductDetailPage({ state, dispatch, s }) {
         <div style={{ display:"flex", gap:24, flexWrap:"wrap" }}>
           {/* Images */}
           <div style={{ width:"100%", maxWidth:380, flexShrink:0 }}>
-            <div style={{ background:`linear-gradient(135deg,${s.gLight},${s.yLight})`, borderRadius:18, height:260, display:"flex", alignItems:"center", justifyContent:"center", overflow:"hidden", marginBottom:10, boxShadow:s.shadow }}>
+            <div style={{ position:"relative", background:`linear-gradient(135deg,${s.gLight},${s.yLight})`, borderRadius:18, height:260, display:"flex", alignItems:"center", justifyContent:"center", overflow:"hidden", marginBottom:10, boxShadow:s.shadow }}>
               <ProductImg src={p.images[imgIdx]} fontSize={100} />
+              <ConditionBadge condition={p.condition} s={s} />
             </div>
             <div style={{ display:"flex", gap:8 }}>
               {p.images.map((img, i) => (
@@ -616,6 +685,11 @@ function ProductDetailPage({ state, dispatch, s }) {
             <h2 style={{ color:s.text, fontWeight:900, fontSize:22, margin:"0 0 8px", lineHeight:1.3 }}>{p.name}</h2>
             <p style={{ color:s.green, fontWeight:900, fontSize:28, margin:"0 0 8px" }}>₦{p.price.toLocaleString()}</p>
             <div style={{ display:"flex", gap:12, flexWrap:"wrap", marginBottom:14 }}>
+              {p.condition && (
+                <span style={{ background: p.condition==="New" ? s.gLight : s.yLight, color: p.condition==="New" ? s.green : "#92400E", borderRadius:20, padding:"3px 12px", fontSize:12, fontWeight:700 }}>
+                  {p.condition==="New" ? "✨ New" : "♻️ Used"}
+                </span>
+              )}
               <span style={{ background:s.gLight, color:s.green, borderRadius:20, padding:"3px 12px", fontSize:12, fontWeight:700 }}>★ {p.rating}</span>
               <span style={{ background:s.surface, color:s.sub, borderRadius:20, padding:"3px 12px", fontSize:12 }}>📍 {p.city}, {p.state}</span>
               <span style={{ background:s.surface, color:s.sub, borderRadius:20, padding:"3px 12px", fontSize:12 }}>🕐 {timeAgo}</span>
@@ -662,7 +736,7 @@ function LoginPage({ state, dispatch, s }) {
       <div style={{ background:s.card, borderRadius:20, padding:36, width:"100%", maxWidth:420, boxShadow:s.shadow }}>
         <button onClick={() => dispatch({ type:"SET_PAGE", payload:"home" })} style={{ background:"none", border:"none", color:s.sub, cursor:"pointer", marginBottom:16, fontSize:13 }}>← Back to Home</button>
         <div style={{ textAlign:"center", marginBottom:28 }}>
-          <span style={{ fontSize:44 }}>🛍️</span>
+          <img src={aone1} alt="A-one logo" style={{ height:140, width:"auto", display:"inline-block" }} />
           <h2 style={{ color:s.green, fontWeight:900, fontSize:24, margin:"8px 0 4px" }}>Welcome Back</h2>
           <p style={{ color:s.sub, fontSize:13 }}>Login to buy, sell & message sellers</p>
         </div>
@@ -1090,8 +1164,9 @@ function SellerDashboard({ state, dispatch, s }) {
           : <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(190px,1fr))", gap:14 }}>
               {myProducts.map(p=>(
                 <div key={p.id} style={{ background:s.card, borderRadius:14, padding:14, boxShadow:s.shadow }}>
-                  <div style={{ background:`linear-gradient(135deg,${s.gLight},${s.yLight})`, borderRadius:10, height:80, display:"flex", alignItems:"center", justifyContent:"center", overflow:"hidden", marginBottom:10 }}>
-                    <ProductImg src={p.images[0]} fontSize={42} />
+                  <div style={{ position:"relative", background:`linear-gradient(135deg,${s.gLight},${s.yLight})`, borderRadius:10, height:100, display:"flex", alignItems:"center", justifyContent:"center", overflow:"hidden", marginBottom:10 }}>
+                    <ProductImg src={p.images[0]} fontSize={46} />
+                    <ConditionBadge condition={p.condition} s={s} />
                   </div>
                   <p style={{ color:s.text, fontWeight:700, margin:"0 0 4px", fontSize:14 }}>{p.name}</p>
                   <p style={{ color:s.green, fontWeight:800, margin:0 }}>₦{p.price.toLocaleString()}</p>
@@ -1125,7 +1200,7 @@ function SellerDashboard({ state, dispatch, s }) {
 // ─── ADD PRODUCT ──────────────────────────────────────────────────────────────
 function AddProductPage({ state, dispatch, s }) {
   const [step, setStep] = useState(1); // 1=details, 2=images
-  const [form, setForm] = useState({ name:"", price:"", category:Object.keys(categoryData)[0], subcategory:"", description:"", stock:"", state:"", city:"" });
+  const [form, setForm] = useState({ name:"", price:"", category:Object.keys(categoryData)[0], subcategory:"", description:"", stock:"", state:"", city:"", condition:"" });
   const [images, setImages] = useState([]);   // base64 previews shown in the UI
   const [files, setFiles] = useState([]);     // matching real File objects, uploaded on publish
   const [uploading, setUploading] = useState(false);
@@ -1160,6 +1235,7 @@ function AddProductPage({ state, dispatch, s }) {
   const submit = async () => {
     if (images.length < 2) { alert("Please add at least 2 real photos of your product to proceed."); return; }
     if (!form.name||!form.price||!form.stock||!form.subcategory) { alert("Fill all required fields."); return; }
+    if (!form.condition) { alert("Please specify if the item is New or Used."); return; }
     if (!state.user) { alert("You need to be logged in to publish a listing."); return; }
 
     setPublishing(true);
@@ -1185,6 +1261,7 @@ function AddProductPage({ state, dispatch, s }) {
         stock: Number(form.stock),
         state: form.state,
         city: form.city,
+        condition: form.condition, // "New" or "Used" — requires a `condition` text column in Supabase
         seller: state.user.storeName || state.user.name,
         seller_id: state.user.id,
         image: uploadedUrls[0] || null,
@@ -1208,6 +1285,7 @@ function AddProductPage({ state, dispatch, s }) {
         stock: inserted.stock,
         state: inserted.state,
         city: inserted.city,
+        condition: inserted.condition,
         description: inserted.description,
         postedAt: inserted.created_at ? new Date(inserted.created_at).getTime() : Date.now(),
       };
@@ -1245,8 +1323,30 @@ function AddProductPage({ state, dispatch, s }) {
               <textarea placeholder="Product Description *" value={form.description} onChange={e=>setForm({...form,description:e.target.value})} style={{...iSt(s),height:80,resize:"vertical"}} />
               <input type="number" placeholder="Price in ₦ *" value={form.price} onChange={e=>setForm({...form,price:e.target.value})} style={iSt(s)} />
               <input type="number" placeholder="Stock quantity *" value={form.stock} onChange={e=>setForm({...form,stock:e.target.value})} style={iSt(s)} />
+
+              {/* Condition toggle — New / Used */}
+              <p style={{ color:s.text, fontWeight:700, fontSize:13, margin:"0 0 8px" }}>Item Condition *</p>
+              <div style={{ display:"flex", gap:10, marginBottom:12 }}>
+                {["New","Used"].map(opt => (
+                  <button
+                    key={opt}
+                    type="button"
+                    onClick={() => setForm({...form, condition:opt})}
+                    style={{
+                      flex:1,
+                      background: form.condition===opt ? (opt==="New" ? s.green : "#D97706") : s.surface,
+                      color: form.condition===opt ? "#fff" : s.sub,
+                      border:`2px solid ${form.condition===opt ? (opt==="New" ? s.green : "#D97706") : s.border}`,
+                      borderRadius:10, padding:"11px 0", fontWeight:700, fontSize:14, cursor:"pointer",
+                    }}
+                  >
+                    {opt==="New" ? "✨ New" : "♻️ Used"}
+                  </button>
+                ))}
+              </div>
+
               <select value={form.category} onChange={e=>setForm({...form,category:e.target.value,subcategory:""})} style={{...iSt(s),cursor:"pointer"}}>
-                {Object.entries(categoryData).map(([k,v])=><option key={k} value={k}>{v.icon} {k}</option>)}
+                {Object.keys(categoryData).map(k=><option key={k} value={k}>{k}</option>)}
               </select>
               <select value={form.subcategory} onChange={e=>setForm({...form,subcategory:e.target.value})} style={{...iSt(s),cursor:"pointer"}}>
                 <option value="">Select subcategory *</option>
@@ -1355,6 +1455,7 @@ export default function App() {
           stock: row.stock,
           state: row.state,
           city: row.city,
+          condition: row.condition,
           description: row.description,
           postedAt: row.created_at ? new Date(row.created_at).getTime() : Date.now(),
         }));
