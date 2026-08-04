@@ -1,7 +1,6 @@
 import { supabase } from "./supabase";
 import { useState, useEffect, useReducer, useRef } from "react";
 import aone from "./assets/aone.png";
-import aone1 from "./assets/aone1.png";
 
 // Category images — add these files to /src/assets/ with these exact names
 import foodImg from "./assets/food.png";
@@ -109,10 +108,6 @@ const initialState = {
   user: null,
   cart: [],
   products: allProducts,
-  users: [
-    { id:1, username:"buyer1", password:"pass123", role:"buyer", name:"Amaka Johnson", email:"amaka@email.com" },
-    { id:2, username:"seller1", password:"sell123", role:"seller", name:"Chidi Obi", email:"chidi@email.com", storeName:"TechZone Abuja", storeDesc:"Best electronics in Abuja", state:"FCT - Abuja", city:"Wuse" },
-  ],
   orders: [],
   conversations: {
     "demo-1": {
@@ -736,7 +731,6 @@ function LoginPage({ state, dispatch, s }) {
       <div style={{ background:s.card, borderRadius:20, padding:36, width:"100%", maxWidth:420, boxShadow:s.shadow }}>
         <button onClick={() => dispatch({ type:"SET_PAGE", payload:"home" })} style={{ background:"none", border:"none", color:s.sub, cursor:"pointer", marginBottom:16, fontSize:13 }}>← Back to Home</button>
         <div style={{ textAlign:"center", marginBottom:28 }}>
-          <img src={aone1} alt="A-one logo" style={{ height:140, width:"auto", display:"inline-block" }} />
           <h2 style={{ color:s.green, fontWeight:900, fontSize:24, margin:"8px 0 4px" }}>Welcome Back</h2>
           <p style={{ color:s.sub, fontSize:13 }}>Login to buy, sell & message sellers</p>
         </div>
@@ -748,7 +742,6 @@ function LoginPage({ state, dispatch, s }) {
           <button onClick={() => dispatch({ type:"SET_PAGE", payload:"register-buyer" })} style={sBtn(s)}>Create Buyer Account</button>
           <button onClick={() => dispatch({ type:"SET_PAGE", payload:"register-seller" })} style={{ ...sBtn(s), borderColor:s.yellow, color:s.yellow }}>Register as Seller</button>
         </div>
-        <p style={{ color:s.sub, fontSize:11, textAlign:"center", marginTop:14 }}>Demo: buyer1/pass123 · seller1/sell123</p>
       </div>
     </div>
   );
